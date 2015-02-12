@@ -1,5 +1,5 @@
 #Mr. Advice
 
-[Glossary](Glossary)
-[Documentation](Documentation)
+[Glossary](Glossary)  
+[Documentation](Documentation)  
 
