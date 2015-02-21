@@ -41,6 +41,24 @@ public class ADummyPropertyAdvice : Attribute, IPropertyAdvice
     }
 }
 ```
+There is also a specialization for parameter advices (please note that parameter advices can be applied at method level, in which case they apply to all method parameters):
+```csharp
+public class ADummyParameterAdvice : Attribute, IParameterAdvice
+{
+    public void Advise(ParameterAdviceContext context)
+    {
+        if (context.IsIn)
+        {
+            // input or ref parameters can be checked here
+        }
+        context.Proceed();
+        if (context.IsOut)
+        {
+            // output or ref parameters and return value can be checked here
+        }
+    }
+}
+```
 
 ### Info advices
 
