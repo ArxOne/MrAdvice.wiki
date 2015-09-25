@@ -60,7 +60,7 @@ public class ADummyParameterAdvice : Attribute, IParameterAdvice
 }
 ```
 
-### Info advices
+###Info advices
 
 A method info advice
 ```csharp
@@ -83,6 +83,24 @@ public class ADummyPropertyInfoAdvice : Attribute, IPropertyInfoAdvice
     }
 }
 ```
+
+###Weaving advices
+
+```csharp
+public class MethodWeavingAdvice : Attribute, IMethodWeavingAdvice
+{
+    public void Advise(MethodWeavingContext context)
+    {
+        // we add a property, named after the target method.
+        context.AddPublicAutoProperty(context.TargetMethodName + "_Friend", typeof(string));
+        // and we also renamed the target method. All calls are preserved.
+        context.TargetMethodName += "_Renamed";
+    }
+}
+```
+
+###End of part one (their greatest hits)
+
 Please note that a single class can implement multiple advice interfaces (info advice and method advice, for example).  
 
 You can now learn how to [use those advices](UsingAdvices).
