@@ -95,6 +95,14 @@ public class MethodWeavingAdvice : Attribute, IMethodWeavingAdvice
         context.AddPublicAutoProperty(context.TargetMethodName + "_Friend", typeof(string));
         // and we also renamed the target method. All calls are preserved.
         context.TargetMethodName += "_Renamed";
+        // also, extra initializers can be added to target class
+        // those initializeds will be invoked at the end of constructors
+        context.AddInitializer(Initializer);
+    }
+
+    public static void Initializer(object instance)
+    {
+        // you can add extra initialization from here
     }
 }
 ```
