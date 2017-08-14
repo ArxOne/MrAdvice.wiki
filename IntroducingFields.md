@@ -5,7 +5,7 @@ You declare them this way:
 ```csharp
 public class ADummyIntroductionAdvice : Attribute, IMethodAdvice
 {
-    public IntroducedField<int> MyProperty { get; set; }
+    public IntroducedField<int> MyProperty;
 
     public void Advise(MethodAdviceContext context)
     {
@@ -20,7 +20,7 @@ You can also introduce static fields (right, I'm not sure when writing those lin
 ```csharp
 public class ADummyStaticIntroductionAdvice : Attribute, IMethodAdvice
 {
-    public static IntroducedField<int> MyStaticProperty { get; set; }
+    public static IntroducedField<int> MyStaticProperty;
 
     public void Advise(MethodAdviceContext context)
     {
