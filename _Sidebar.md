@@ -3,3 +3,5 @@
  * [Implementing advices](ImplementingAdvices)
  * [Using advices](UsingAdvices)
  * [Introducing fields](IntroducingFields)
+ * [Weaving from command line](CommandLineWeaver)
+
