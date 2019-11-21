@@ -3,6 +3,7 @@
 ## As an attribute
 
 Usually, you will just set the attributes to target method or property
+
 ```csharp
 [ADummyPropertyAdvice]
 public int AnAdvisedProperty { get; set; }
@@ -10,6 +11,32 @@ public int AnAdvisedProperty { get; set; }
 [ADummyMethodAdvice]
 public void MethodTest()
 {
+}
+```
+
+to target a type set the attribute at type level
+
+```csharp
+[ADummyTypeAdvice]
+public class SomeClass
+{
+   ...
+}
+```
+
+to target all types in an assembly set the attribute at assembly level
+
+```csharp
+using System;
+
+[assembly: ADummyAdvice]
+
+namespace SomeNameSpace
+{
+    public class SomeClass
+    {
+        ...
+    }
 }
 ```
 
