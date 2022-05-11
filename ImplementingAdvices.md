@@ -110,7 +110,7 @@ public class MethodWeavingAdvice : Attribute, IMethodWeavingAdvice
 ### Markers for advices
 
 There are a few special attributes that can be applied to advices:
-* `[AbstractTarget]`: the methods where this advice is applied have their original code removed, so `context.ProceedAdvice()` can not be called (it will generated an error).
+* `[AbstractTarget]`: the methods where this advice is applied have their original code removed, so `context.ProceedAdvice()` can not be called (it will throw an exception)
 * `[Priority]`: allows to give advice a priority, so Mr.Advice ensures at runtime that advices are invoked by descending priority. Default priority (when this attribute is not used) is `0`.
 
 ### End of part one (their greatest hits)
