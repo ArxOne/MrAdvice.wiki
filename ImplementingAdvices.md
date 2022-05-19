@@ -22,7 +22,7 @@ public class ADummyMethodAdvice : Attribute, IMethodAdvice
     }
 }
 ```
-Some special method advices are propery advices:
+Some special method advices are property advices:
 ```csharp
 public class ADummyPropertyAdvice : Attribute, IPropertyAdvice
 {
